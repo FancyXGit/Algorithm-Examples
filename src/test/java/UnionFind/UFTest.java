@@ -8,6 +8,7 @@ import java.util.Random;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class UFTest {
@@ -114,11 +115,15 @@ class UFTest {
     }
 
     @Test
-    @DisplayName("n = 0 时没有分量")
-    void emptyStructureHasNoComponent() {
-        UF uf = new UF(0);
+    @DisplayName("n = 0 时构造抛出 IllegalArgumentException")
+    void zeroSizeIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new UF(0));
+    }
 
-        assertEquals(0, uf.count());
+    @Test
+    @DisplayName("n < 0 时构造抛出 IllegalArgumentException")
+    void negativeSizeIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> new UF(-1));
     }
 
     @Test
