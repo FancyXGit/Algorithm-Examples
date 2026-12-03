@@ -55,6 +55,9 @@ public class UF {
         validate(p);
 
         while (data[p] != p){
+            // 展平操作，直接指向祖父节点
+            // 这样不必在循环结束找到根之后，再一次循环把路上所有节点指向根
+            data[p] = data[data[p]];
             p = data[p];
         }
         return p;
