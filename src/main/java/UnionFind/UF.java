@@ -3,6 +3,7 @@ package UnionFind;
 public class UF {
 
     private final int[] data;
+    private final int[] weight;
     private int cnt;
     private final int size;
 
@@ -12,8 +13,10 @@ public class UF {
         }
 
         data = new int[n];
+        weight = new int[n];
         for (int i = 0; i < n; i++){
             data[i] = i;
+            weight[i] = 1;
         }
         cnt = n;
         size = n;
@@ -34,7 +37,17 @@ public class UF {
         if (q_root == p_root){
             return;
         }
-        data[q_root] = p_root;
+        int q_weight = weight[q_root];
+        int p_weight = weight[p_root];
+        if (q_weight > p_weight){
+            data[p_root] = q_root;
+            weight[q_root] += p_weight;
+        }
+        else{
+            data[q_root] = p_root;
+            weight[p_root] += q_weight;
+        }
+
         cnt--;
     }
 
@@ -56,5 +69,10 @@ public class UF {
 
     public int count(){
         return cnt;
+    }
+
+    // TEST
+    int weightOf(int p){
+        return weight[find(p)];
     }
 }

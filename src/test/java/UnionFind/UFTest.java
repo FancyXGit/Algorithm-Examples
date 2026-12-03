@@ -3,6 +3,9 @@ package UnionFind;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -186,5 +189,121 @@ class UFTest {
                 }
             }
         }
+    }
+
+    @Test
+    @DisplayName("教材 tinyUF 数据：10 个点、11 条边后剩余 2 个分量")
+    void tinyInputHasTwoComponents() {
+        int[][] pairs = {
+                {4, 3}, {3, 8}, {6, 5}, {9, 4}, {2, 1}, {8, 9},
+                {5, 0}, {7, 2}, {6, 1}, {1, 0}, {6, 7}
+        };
+        UF uf = new UF(10);
+        for (int[] pair : pairs) {
+            uf.union(pair[0], pair[1]);
+        }
+
+        assertEquals(2, uf.count());
+        assertTrue(uf.connected(4, 9));
+        assertTrue(uf.connected(3, 8));
+        assertTrue(uf.connected(6, 0));
+        assertTrue(uf.connected(7, 5));
+        assertFalse(uf.connected(4, 6));
+        assertFalse(uf.connected(9, 0));
+    }
+
+    @Test
+    @DisplayName("大规模随机输入：分区与图的连通分量完全一致")
+    void largeRandomInputMatchesGraphComponents() {
+        int n = 10_000;
+        int m = 100_000;
+        long seed = 20261203L;
+        Random random = new Random(seed);
+
+        int[] from = new int[m];
+        int[] to = new int[m];
+        UF uf = new UF(n);
+        for (int i = 0; i < m; i++) {
+            int p = random.nextInt(n);
+            int q = random.nextInt(n);
+            from[i] = p;
+            to[i] = q;
+            uf.union(p, q);
+        }
+
+        int[] component = graphComponents(n, from, to);
+        int components = 0;
+        for (int label : component) {
+            components = Math.max(components, label + 1);
+        }
+
+        Map<Integer, Integer> rootToComponent = new HashMap<>();
+        Map<Integer, Integer> componentToRoot = new HashMap<>();
+        for (int v = 0; v < n; v++) {
+            int root = uf.find(v);
+            int label = component[v];
+            Integer knownComponent = rootToComponent.putIfAbsent(root, label);
+            Integer knownRoot = componentToRoot.putIfAbsent(label, root);
+            if (knownComponent != null) {
+                assertEquals(knownComponent.intValue(), label, "同一根的节点应属于同一图分量：" + v);
+            }
+            if (knownRoot != null) {
+                assertEquals(knownRoot.intValue(), root, "图分量与根应一一对应：" + v);
+            }
+        }
+
+        assertEquals(components, uf.count(), "分量数应与图连通分量数一致");
+        assertEquals(components, rootToComponent.size(), "不同根的数量应等于图分量数");
+
+        for (int i = 0; i < 1000; i++) {
+            int p = random.nextInt(n);
+            int q = random.nextInt(n);
+            String context = "seed=" + seed + ", pair=(" + p + ", " + q + ")";
+            assertEquals(component[p] == component[q], uf.connected(p, q),
+                    "连通性与图分量不一致：" + context);
+        }
+    }
+
+    private static int[] graphComponents(int n, int[] from, int[] to) {
+        int[] start = new int[n + 1];
+        for (int i = 0; i < from.length; i++) {
+            start[from[i] + 1]++;
+            start[to[i] + 1]++;
+        }
+        for (int v = 0; v < n; v++) {
+            start[v + 1] += start[v];
+        }
+
+        int[] adjacency = new int[2 * from.length];
+        int[] cursor = start.clone();
+        for (int i = 0; i < from.length; i++) {
+            adjacency[cursor[from[i]]++] = to[i];
+            adjacency[cursor[to[i]]++] = from[i];
+        }
+
+        int[] component = new int[n];
+        Arrays.fill(component, -1);
+        int[] stack = new int[n];
+        int label = 0;
+        for (int s = 0; s < n; s++) {
+            if (component[s] != -1) {
+                continue;
+            }
+            int top = 0;
+            stack[top++] = s;
+            component[s] = label;
+            while (top > 0) {
+                int v = stack[--top];
+                for (int k = start[v]; k < start[v + 1]; k++) {
+                    int u = adjacency[k];
+                    if (component[u] == -1) {
+                        component[u] = label;
+                        stack[top++] = u;
+                    }
+                }
+            }
+            label++;
+        }
+        return component;
     }
 }
