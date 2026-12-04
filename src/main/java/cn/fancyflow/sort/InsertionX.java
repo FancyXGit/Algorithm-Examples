@@ -9,57 +9,61 @@ import java.util.Comparator;
  */
 public class InsertionX{
 
-
     private InsertionX(){
 
     }
 
     public static <T extends Comparable<? super T>> void sort(T[] array){
-        // 从第二个元素开始
-        for (int i = 1; i < array.length; i++){
-            // 向前遍历数组，找到小于等于自己的元素
-            T target = array[i];
-            // 之所以写j = i然后比较array[j - 1]是为了和遍历到头j = 0的情况保持一致
-            // 让j最后停到最后一个大于它的元素，就是它要放的位置
-            int j = i;
-            while (j > 0 && less(target, array[j - 1])){
-                j--;
-            }
-
-            // 此时j = 0或者array[j - 1] <= target
-            // 两种情况下j都是目的地
-            for (int k = i; k > j; k--){
-                array[k] = array[k - 1];
-            }
-            array[j] = target;
-        }
+        sort(array, Comparator.naturalOrder());
     }
 
     public static <T> void sort(T[] array, Comparator<? super T> cmp){
-        // 从第二个元素开始
-        for (int i = 1; i < array.length; i++){
-            // 向前遍历数组，找到小于等于自己的元素
+
+        // 数组中的元素是否交换过
+        boolean exchanged = false;
+
+        // 先把最小的元素移到第一位作为哨兵
+        for (int i = array.length - 1; i > 0; i--){
+            if (less(array[i], array[i - 1], cmp)){
+                // array[i] < array[i - 1]，交换位置
+                swap(array, i, i - 1);
+                exchanged = true;
+            }
+            // 如果array[i - 1] <= array[i]，则不交换
+            // 下一轮i--从前面那个元素开始
+            // 这样同时保证了稳定性：相等时不交换，使得相同元素的位置不变
+        }
+
+        // 如果一次交换都没有，说明数组已经有序，直接退出，避免再做一次下面的有序时的O(n)操作
+        if (!exchanged){
+            return;
+        }
+
+        // 一次循环同时找出插入位置，并将元素向后移动
+        for (int i = 2; i < array.length; i++){
+            // 前面的排序已经保证了0和1有序，因此从2开始
             T target = array[i];
             int j = i;
-            while (j > 0 && less(target, array[j - 1], cmp)){
+            // j表示要插入的位置
+            while (less(target, array[j - 1], cmp)){
+                // target < array[j - 1]，说明可以插入前一位
+                // 由于array[0]是最小值，不用担心越界
+                array[j] = array[j - 1];
                 j--;
             }
-
-            // 此时j = 0或者array[j - 1] <= target
-            // 两种情况下j都是目的地
-            for (int k = i; k > j; k--){
-                array[k] = array[k - 1];
-            }
+            // 最后array[j - 1] <= target，此时j就是要插入的位置，前一位元素小于等于自己
             array[j] = target;
         }
-    }
-
-    private static <T extends Comparable<? super T>> boolean less(T a, T b){
-        return a.compareTo(b) < 0;
     }
 
     private static <T> boolean less(T a, T b, Comparator<? super T> cmp){
         return cmp.compare(a, b) < 0;
+    }
+
+    private static <T> void swap(T[] array, int idx1, int idx2){
+        T temp = array[idx1];
+        array[idx1] = array[idx2];
+        array[idx2] = temp;
     }
 
 }
