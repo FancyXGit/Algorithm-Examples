@@ -1,7 +1,8 @@
 # AGENTS.md
 
 本仓库是《Algorithms, 4th Edition》的学习笔记与练习代码。目标是**学懂**，不是交付产品。
-包结构按教材保留（如 `UnionFind`），方法签名尽量与书中一致。
+包结构：自己的实现放 `cn.fancyflow.<模块>`（如 `cn.fancyflow.unionfind`），方法签名尽量与书中一致；
+教材原版代码放 `edu.princeton.cs.algs4`（已 gitignore，且被 Maven 排除，仅本地阅读/跳转）。
 
 ## 一、最高优先级：测试模式
 
@@ -63,7 +64,7 @@
 
 - 我让你「讲解 / 解释 / 分析」时，可以详细讲原理和教材思路，但默认不直接给出完整可运行答案；先讲思路，我要代码再写。
 - 不主动重构、不主动修 bug、不主动加功能、不主动格式化，除非我明确要求。
-- 保持既有风格：包名沿用大写开头（`UnionFind`），签名、命名与书中一致。
+- 保持既有风格：自己的包名统一用小写 `cn.fancyflow.<模块>`（如 `cn.fancyflow.unionfind`），教材代码沿用 `edu.princeton.cs.algs4`；签名、命名与书中一致。
 - 改动前先读文件；不覆盖、不删除我没让你动的内容。
 - 不主动 `git add` / `commit` / `push`。
 - 用中文交流。

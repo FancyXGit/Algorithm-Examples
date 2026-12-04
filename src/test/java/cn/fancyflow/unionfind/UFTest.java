@@ -1,4 +1,4 @@
-package UnionFind;
+package cn.fancyflow.unionfind;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

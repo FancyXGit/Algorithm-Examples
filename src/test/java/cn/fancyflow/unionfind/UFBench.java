@@ -1,4 +1,4 @@
-package UnionFind;
+package cn.fancyflow.unionfind;
 
 import java.util.Random;
 import java.util.function.Supplier;
@@ -8,7 +8,7 @@ import java.util.function.Supplier;
  *
  * <pre>
  * mvn -q test-compile
- * java -cp "target/test-classes;target/classes" UnionFind.UFBench
+ * java -cp "target/test-classes;target/classes" cn.fancyflow.unionfind.UFBench
  * </pre>
  *
  * 说明：

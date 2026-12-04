@@ -1,4 +1,4 @@
-package UnionFind;
+package cn.fancyflow.unionfind;
 
 public class UF {
 

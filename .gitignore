@@ -1,4 +1,6 @@
 target/
+# 教材示例代码（algs4），仅本地参考，不入库
+src/main/java/edu/princeton/cs/algs4/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
