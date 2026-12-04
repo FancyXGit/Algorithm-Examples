@@ -29,7 +29,7 @@ class SortTest {
             // Insertion.class
             // InsertionX.class
             // Shell.class
-            // Merge.class
+            Merge.class
     );
 
     static Stream<SortCase> naturalSortCases() {
