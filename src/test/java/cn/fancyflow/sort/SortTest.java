@@ -28,6 +28,7 @@ class SortTest {
             // Selection.class
             // Insertion.class
             // InsertionX.class
+            // Shell.class
     );
 
     static Stream<SortCase> naturalSortCases() {
