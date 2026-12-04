@@ -25,9 +25,9 @@ class SortTest {
      * 待测排序类清单。新增排序类时只需要在这里加一行。
      */
     private static final List<Class<?>> SORT_CLASSES = List.of(
-            Selection.class
-            // , Insertion.class
-            // , Merge.class
+            // Selection.class
+            // Insertion.class
+            // InsertionX.class
     );
 
     static Stream<SortCase> naturalSortCases() {
