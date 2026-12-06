@@ -33,7 +33,7 @@ public class Merge {
         }
         // 优化：数组长度较小时直接插入排序
         if (high - low + 1 <= CUTOFF){
-            insertionSort(array, low, high, cmp);
+            Insertion.insertionSort(array, low, high, cmp);
             return;
         }
         // high == low + 1时mid = low; mid + 1 = high
@@ -89,20 +89,6 @@ public class Merge {
 
     private static <T> boolean less(T a, T b, Comparator<? super T> cmp){
         return cmp.compare(a, b) < 0;
-    }
-
-
-    /**
-     * 普通插入排序，排序{@code [low, high]}左闭右闭的区域
-     */
-    private static <T> void insertionSort(T[] array, int low, int high, Comparator<? super T> cmp){
-        for (int i = low + 1; i <= high; i++){
-            int j = i;
-            while (j > low && less(array[j], array[j - 1], cmp)){
-                swap(array, j, j - 1);
-                j--;
-            }
-        }
     }
 
     private static <T> void swap(T[] array, int idx1, int idx2){

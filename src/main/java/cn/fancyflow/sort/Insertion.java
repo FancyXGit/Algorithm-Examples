@@ -46,6 +46,20 @@ public class Insertion {
         }
     }
 
+    /**
+     * 普通插入排序，排序{@code [low, high]}左闭右闭的区域
+     * 给快速排序和归并排序的小数组使用
+     */
+    static <T> void insertionSort(T[] array, int low, int high, Comparator<? super T> cmp){
+        for (int i = low + 1; i <= high; i++){
+            int j = i;
+            while (j > low && less(array[j], array[j - 1], cmp)){
+                swap(array, j, j - 1);
+                j--;
+            }
+        }
+    }
+
     private static <T extends Comparable<? super T>> boolean less(T a, T b){
         return a.compareTo(b) < 0;
     }
