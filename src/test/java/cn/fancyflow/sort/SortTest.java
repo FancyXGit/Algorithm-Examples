@@ -32,6 +32,7 @@ class SortTest {
             // Merge.class
             // MergeBU.class
             // Quick.class
+            // QuickThreeWay.class
     );
 
     static Stream<SortCase> naturalSortCases() {
