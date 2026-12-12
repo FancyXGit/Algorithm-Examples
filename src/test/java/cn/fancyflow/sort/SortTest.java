@@ -33,6 +33,7 @@ class SortTest {
             // MergeBU.class
             // Quick.class
             // QuickThreeWay.class
+            // cn.fancyflow.priorqueue.MaxPQ.class
     );
 
     static Stream<SortCase> naturalSortCases() {
