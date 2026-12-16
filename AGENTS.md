@@ -58,7 +58,7 @@
 
 - 允许为测试添加 `junit-jupiter` 与 `maven-surefire-plugin`（缺失时），改 `pom.xml` 后要说明改了哪几行。
 - 只加测试用途的依赖；不改 Java 版本、不改 main 的编译/打包配置。
-- 运行：`mvn -q test`；单个类：`mvn -q test -Dtest=UFTest`。
+- 运行测试只跑当前任务对应的测试类，如 `mvn -q test -Dtest=BinarySearchTest`；不要默认跑全量 `mvn -q test`，除非我明确要求。
 
 ## 四、其他学习约定（非测试模式）
 
