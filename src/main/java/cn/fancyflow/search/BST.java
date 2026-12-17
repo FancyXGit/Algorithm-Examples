@@ -59,6 +59,11 @@ public class BST<Key extends Comparable<? super Key>, Value> implements Iterable
     }
 
     public void put(Key key, Value val){
+        if (key == null) throw new IllegalArgumentException("put(): key can't be null");
+        if (val == null){
+            delete(key);
+            return;
+        }
         root = putRecursive(root, key, val);
     }
 
@@ -66,11 +71,9 @@ public class BST<Key extends Comparable<? super Key>, Value> implements Iterable
         // 契约：将key-val插入到以node为根的子树中
         // 返回插入之后子树的根节点
 
-        Node newNode = new Node(key, val);
-
         // 基态1：空树
         if (node == null){
-            return newNode;
+            return new Node(key, val);
         }
 
         int cmp = key.compareTo(node.key); // cmp > 0 <==> key > node
@@ -172,6 +175,7 @@ public class BST<Key extends Comparable<? super Key>, Value> implements Iterable
         // 将待删除的节点与该节点为根的子树的右子树中最小的节点交换
         // 然后删除交换后的节点
         // 实际做法是找到右子树最小的节点之后删除，再将待删除节点换为该节点
+        if (key == null) throw new IllegalArgumentException("delete(): can't delete a null key");
         root = deleteRecursive(root, key);
     }
 
@@ -190,12 +194,11 @@ public class BST<Key extends Comparable<? super Key>, Value> implements Iterable
                 Node rightRoot = deleteMinRecursive(node.right);
                 rightMin.left = node.left;
                 rightMin.right = rightRoot;
-                rightMin.size = 1 + size(rightMin.left) + size(rightMin.right);
-                return rightMin;
+                node = rightMin;
             }
         }
         node.size = 1 + size(node.left) + size(node.right);
-        return node; // cmp != 0 goes here
+        return node;
     }
 
     @Override
